@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TransactionsController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\CustomerController;
@@ -31,8 +32,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('deliveries', MilkDeliveryController::class);
     Route::resource('bills', BillController::class);
     Route::resource('payments', PaymentController::class);
-    Route::get('ajax/bills-by-customer/{id}', [PaymentController::class, 'getBillsByCustomer'])->name('ajax.bills');   
-    
+    Route::get('ajax/bills-by-customer/{id}', [PaymentController::class, 'getBillsByCustomer'])->name('ajax.bills');
+
     Route::post('/deliveries/{delivery}/update-status', [MilkDeliveryController::class, 'updateStatus'])->name('admin.deliveries.update-status');
     // Custom Reports Page
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
@@ -42,8 +43,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/bills/{bill}/invoice', [BillController::class, 'invoice'])->name('bills.invoice');
     Route::get('/reports/delivery-pivot', [ReportsController::class, 'deliveryPivot'])->name('reports.delivery-pivot');
 
-    // setting route 
-    
+    // Transactions Routes
+    Route::resource('/transactions', TransactionsController::class);
+
+    // setting route
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
 

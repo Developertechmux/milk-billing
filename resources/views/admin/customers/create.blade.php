@@ -35,19 +35,18 @@
                         @enderror
                     </div>
                     <!-- Billing Cycle Day -->
-<div>
-    <label for="billing_cycle_day" class="block text-sm font-medium text-gray-700">
-        Billing Start Day <span class="text-red-600">*</span>
-    </label>
-    <input type="number" name="billing_cycle_day" id="billing_cycle_day" required min="1" max="28"
-        placeholder="e.g. 1 or 10 or 15"
-        value="{{ old('billing_cycle_day', 1) }}"
-        class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500">
-    <p class="text-sm text-gray-500 mt-1">Billing will start from this day of the month.</p>
-    @error('billing_cycle_day')
-        <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
-    @enderror
-</div>
+                    <div>
+                        <label for="billing_cycle_day" class="block text-sm font-medium text-gray-700">
+                            Billing Start Day <span class="text-red-600">*</span>
+                        </label>
+                        <input type="number" name="billing_cycle_day" id="billing_cycle_day" required min="1"
+                            max="28" placeholder="e.g. 1 or 10 or 15" value="{{ old('billing_cycle_day', 1) }}"
+                            class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                        <p class="text-sm text-gray-500 mt-1">Billing will start from this day of the month.</p>
+                        @error('billing_cycle_day')
+                            <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
 
                     <!-- Address -->
